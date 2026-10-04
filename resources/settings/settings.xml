@@ -1,5 +1,5 @@
 <!-- The phone's settings for Dot Run (on the watch, Settings.mc has the
-     same in a menu): the field in each slot. -->
+     same in menus): the field in each slot, and the target pace. -->
 <settings>
     <setting propertyKey="@Properties.Top" title="@Strings.Top">
         <settingConfig type="list">
@@ -60,5 +60,8 @@
             <listEntry value="9">@Strings.Cadence</listEntry>
             <listEntry value="10">@Strings.TimeOfDay</listEntry>
         </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.TargetPace" title="@Strings.TargetPaceSeconds">
+        <settingConfig type="numeric" min="0" max="3599"/>
     </setting>
 </settings>

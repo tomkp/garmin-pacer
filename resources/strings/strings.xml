@@ -7,6 +7,11 @@
     <string id="Right">Middle right</string>
     <string id="Bottom">Bottom</string>
 
+    <!-- The target pace, in settings -->
+    <string id="TargetPace">Target pace</string>
+    <string id="TargetPaceSeconds">Target average pace, in seconds a km or mile (280 for 4:40; 0 for none)</string>
+    <string id="Off">Off</string>
+
     <!-- What a slot can show: Fields.mc has them in this order -->
     <string id="Timer">Timer</string>
     <string id="Distance">Distance</string>

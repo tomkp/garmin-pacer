@@ -7,7 +7,8 @@ import Toybox.WatchUi;
 //! Four fields of a run in big bold type, laid out by Layout, each a white
 //! value with a small grey label, between dim dotted rules. A timer turns
 //! hot orange while it's stopped, and a field with no reading shows a dim
-//! "--".
+//! "--". With a target pace set, average pace is green on it or faster and
+//! hot orange behind it.
 //!
 //! It needs a page to itself, a one-field layout, for all four. Put in a
 //! smaller part of a page, it shows just the top slot's field.
@@ -16,7 +17,8 @@ class DotRunView extends WatchUi.DataField {
     const DIM = 0x34363A;    // the rules, and a field with no reading
     const GREY = 0x969AA0;   // labels
     const WHITE = 0xF5F6F8;
-    const ACCENT = 0xFF4828; // a paused timer
+    const ACCENT = 0xFF4828; // a paused timer, or behind the target pace
+    const GREEN = 0x4ADE80;  // on the target pace
 
     //! The rules' dots, and how far apart
     const RULE_DOT = 1.45;
@@ -141,6 +143,10 @@ class DotRunView extends WatchUi.DataField {
         }
         if (_run.paused && Fields.isTimer(field)) {
             return ACCENT;
+        }
+        var onTarget = Fields.onTarget(field, _run, Settings.targetPace());
+        if (onTarget != null) {
+            return onTarget ? GREEN : ACCENT;
         }
         return WHITE;
     }

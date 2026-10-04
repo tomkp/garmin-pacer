@@ -56,6 +56,17 @@ function standingStillHasNoPace(logger as Logger) as Boolean {
 }
 
 (:test)
+function paceSecondsAreRoundedToTheSecond(logger as Logger) as Boolean {
+    Test.assertEqual(Format.paceSeconds(1000.0 / 312, Format.KM), 312);
+    Test.assertEqual(Format.paceSeconds(1000.0 / 280.4, Format.KM), 280);
+    Test.assertEqual(Format.paceSeconds(1000.0 / 280.6, Format.KM), 281);
+    Test.assert(Format.paceSeconds(null, Format.KM) == null);
+    Test.assertEqual(Format.minutes(280), "4:40");
+    Test.assertEqual(Format.minutes(605), "10:05");
+    return true;
+}
+
+(:test)
 function clockFollowsTheWatchsHours(logger as Logger) as Boolean {
     Test.assertEqual(Format.clock(8, 5, true), "08:05");
     Test.assertEqual(Format.clock(0, 7, false), "12:07");

@@ -1,8 +1,11 @@
 <properties>
-    <!-- The field each slot shows, from Fields.Field: timer, pace, average
-         pace and distance -->
-    <property id="Top" type="number">0</property>
+    <!-- The field each slot shows, from Fields.Field: average pace, pace,
+         distance and the timer -->
+    <property id="Top" type="number">3</property>
     <property id="Left" type="number">2</property>
-    <property id="Right" type="number">3</property>
-    <property id="Bottom" type="number">1</property>
+    <property id="Right" type="number">1</property>
+    <property id="Bottom" type="number">0</property>
+    <!-- The target pace for average pace, in seconds a km or mile (280 for
+         4:40); 0 for none -->
+    <property id="TargetPace" type="number">0</property>
 </properties>

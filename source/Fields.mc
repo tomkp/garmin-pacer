@@ -71,6 +71,17 @@ module Fields {
         return null;
     }
 
+    //! Whether average pace is on `target`, the seconds a km or mile it
+    //! should be: at it or faster, to the second it shows. Null for other
+    //! fields, or with no target or pace.
+    function onTarget(field as Field, run as Run, target as Number?) as Boolean? {
+        if (field != AVERAGE_PACE || target == null) {
+            return null;
+        }
+        var seconds = Format.paceSeconds(run.averageSpeed, unit(System.getDeviceSettings().paceUnits));
+        return seconds != null ? seconds <= target : null;
+    }
+
     //! Whether the field counts time, and so stops when the timer does.
     function isTimer(field as Field) as Boolean {
         return field == TIMER || field == LAP_TIME;

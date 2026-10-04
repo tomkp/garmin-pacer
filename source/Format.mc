@@ -34,13 +34,22 @@ module Format {
 
     //! "5:12" a km or mile at `speed` metres a second, or null standing still.
     function pace(speed as Float?, unit as Float) as String? {
+        var seconds = paceSeconds(speed, unit);
+        return seconds != null ? minutes(seconds) : null;
+    }
+
+    //! The seconds a km or mile takes at `speed` metres a second, to the
+    //! second, as pace shows it; or null standing still.
+    function paceSeconds(speed as Float?, unit as Float) as Number? {
         if (speed == null || speed <= 0) {
             return null;
         }
         var seconds = Math.round(unit / speed).toNumber();
-        if (seconds >= SLOWEST_PACE) {
-            return null;
-        }
+        return seconds < SLOWEST_PACE ? seconds : null;
+    }
+
+    //! "4:40", from seconds under an hour.
+    function minutes(seconds as Number) as String {
         return seconds / 60 + ":" + (seconds % 60).format("%02d");
     }
 

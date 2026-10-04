@@ -13,8 +13,8 @@ class DotRunApp extends Application.AppBase {
         return [new DotRunView()];
     }
 
-    //! Picking the fields on the watch: see Settings.
+    //! Picking the fields and the target pace on the watch: see Settings.
     function getSettingsView() as [WatchUi.Views] or [WatchUi.Views, WatchUi.InputDelegates] or Null {
-        return [new SlotsMenu(), new SlotsMenuDelegate()];
+        return [new SettingsMenu(), new SettingsMenuDelegate()];
     }
 }

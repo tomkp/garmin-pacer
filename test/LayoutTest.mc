@@ -2,22 +2,24 @@ import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Test;
 
-//! A run's usual values stand as tall as their slots allow, or near it in
-//! the middle, whose width a pace like 5:12 fills first.
+//! A sub-1:40 half marathon's values, in the slots they start in: average
+//! pace at full height, pace and a distance under 10 near it, and the timer
+//! past the hour still over 60px.
 (:test)
-function usualValuesFitAtFullSize(logger as Logger) as Boolean {
-    Test.assertEqual(fittedSize(Layout.TOP, "59:59"), biggestSize(Layout.TOP));
-    Test.assertEqual(fittedSize(Layout.BOTTOM, "42.19"), biggestSize(Layout.BOTTOM));
-    Test.assert(digitHeight(Layout.LEFT, "5:12") >= 64);
-    Test.assert(digitHeight(Layout.RIGHT, "9:59") >= 64);
+function usualValuesStayBig(logger as Logger) as Boolean {
+    Test.assertEqual(fittedSize(Layout.TOP, "4:44"), biggestSize(Layout.TOP));
+    Test.assert(digitHeight(Layout.LEFT, "4:44") >= 64);
+    Test.assert(digitHeight(Layout.RIGHT, "9.99") >= 64);
+    Test.assert(digitHeight(Layout.BOTTOM, "1:39:59") >= 60);
     return true;
 }
 
-//! Longer ones shrink, but their digits stay at least 50px tall.
+//! Longer ones shrink, but their digits stay at least 50px tall: a
+//! two-figure distance, a walking pace, a long ride's distance.
 (:test)
 function longerValuesShrinkToFit(logger as Logger) as Boolean {
-    Test.assert(digitHeight(Layout.TOP, "9:59:59") >= 50);
-    Test.assert(digitHeight(Layout.LEFT, "59:59") >= 50);
+    Test.assert(digitHeight(Layout.RIGHT, "21.10") >= 50);
+    Test.assert(digitHeight(Layout.LEFT, "12:05") >= 50);
     Test.assert(digitHeight(Layout.RIGHT, "104.6") >= 50);
     return true;
 }
