@@ -12,7 +12,7 @@ import Toybox.WatchUi;
 //!
 //! It needs a page to itself, a one-field layout, for all four. Put in a
 //! smaller part of a page, it shows just the top slot's field.
-class DotRunView extends WatchUi.DataField {
+class PacerView extends WatchUi.DataField {
     // Dot Deck's palette, on the AMOLED's true black
     const DIM = 0x34363A;    // the rules, and a field with no reading
     const GREY = 0x969AA0;   // labels

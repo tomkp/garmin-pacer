@@ -1,4 +1,4 @@
-<!-- The phone's settings for Dot Run (on the watch, Settings.mc has the
+<!-- The phone's settings for Pacer (on the watch, Settings.mc has the
      same in menus): the field in each slot, and the target pace. -->
 <settings>
     <setting propertyKey="@Properties.Top" title="@Strings.Top">

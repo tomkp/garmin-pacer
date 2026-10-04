@@ -1,7 +1,8 @@
-# Dot Run
+# Pacer
 
 A data field for runs on the Garmin Forerunner 165 (and 165 Music): four
-fields in type big enough to read at a glance, for a data screen of its own.
+fields in type big enough to read at a glance, for a data screen of its own,
+with average pace green or orange against a target pace.
 The numbers are in Roboto Condensed Bold, which the watch has built in as a
 scalable font, in white, grey and a hot orange on the AMOLED's true black,
 with [Dot Deck](https://github.com/tomkp/waveshare-dot-deck)'s palette and its dotted rules between
@@ -50,7 +51,7 @@ in the watch's pace units, a km or a mile, and it's off to begin with.
 ### Changing the fields and the target
 
 On the watch: in the activity's settings, Garmin puts a data field's
-settings under **Connect IQ**. There, Dot Run lists the four slots and the
+settings under **Connect IQ**. There, Pacer lists the four slots and the
 target pace. Each slot opens the list of fields; the target opens its
 minutes, then its seconds in steps of 5, or Off. From the phone, the
 Connect IQ app has the same settings (the target as a number of seconds,
@@ -75,8 +76,8 @@ brew install --cask connectiq-sdk-manager
 scripts/sim.sh         # the data field on the simulator
 scripts/sim.sh demo    # with a made-up run, for screenshots
 scripts/test.sh        # the unit tests, on the simulator
-scripts/build.sh       # bin/DotRun-fr165.prg for the watch (fr165m for the Music)
-scripts/package.sh     # bin/DotRun.iq for the Connect IQ store
+scripts/build.sh       # bin/Pacer-fr165.prg for the watch (fr165m for the Music)
+scripts/package.sh     # bin/Pacer.iq for the Connect IQ store
 ```
 
 The simulator's activity doesn't move, so `sim.sh demo` builds in
@@ -90,18 +91,18 @@ only takes updates signed with the key an app was first uploaded with.
 
 ### Onto the watch
 
-Plug the watch in and copy `bin/DotRun-fr165.prg` (from `scripts/build.sh`)
+Plug the watch in and copy `bin/Pacer-fr165.prg` (from `scripts/build.sh`)
 into its `GARMIN/APPS` folder, then unplug it. If the watch doesn't show up in
 Finder, it's connecting over MTP, and [OpenMTP](https://openmtp.ganeshrvel.com)
 will copy the file. Then, in the settings of an activity like Run, edit or
-add a data screen, set its layout to one field, and pick Dot Run from the
+add a data screen, set its layout to one field, and pick Pacer from the
 Connect IQ fields.
 
 ## How it's built
 
 ```
 source/
-  DotRunView.mc  the data field: four slots, or one in a smaller layout
+  PacerView.mc   the data field: four slots, or one in a smaller layout
   Layout.mc      where the slots go, and the biggest size each value fits
   Fields.mc      what a slot can show, and its value as the screen shows it
   Run.mc         the activity's numbers, once a second

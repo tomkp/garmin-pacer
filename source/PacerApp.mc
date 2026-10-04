@@ -4,13 +4,13 @@ import Toybox.WatchUi;
 
 //! A data field with four fields of a run, in type big enough to read at a
 //! glance.
-class DotRunApp extends Application.AppBase {
+class PacerApp extends Application.AppBase {
     function initialize() {
         AppBase.initialize();
     }
 
     function getInitialView() as [WatchUi.Views] or [WatchUi.Views, WatchUi.InputDelegates] {
-        return [new DotRunView()];
+        return [new PacerView()];
     }
 
     //! Picking the fields and the target pace on the watch: see Settings.
