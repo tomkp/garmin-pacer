@@ -18,7 +18,7 @@ module Fields {
         TIME_OF_DAY
     }
 
-    //! On the screen, in dots
+    //! On the screen
     const LABELS = [
         "TIMER", "DISTANCE", "PACE", "AVG PACE", "LAP TIME", "LAP DIST", "LAP PACE",
         "HEART", "AVG HEART", "CADENCE", "TIME"

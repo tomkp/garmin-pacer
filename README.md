@@ -1,10 +1,11 @@
 # Dot Run
 
 A data field for runs on the Garmin Forerunner 165 (and 165 Music): four
-fields in dots big enough to read at a glance, for a data screen of its own.
-It's in the dot-matrix look of [Dot Deck](https://github.com/tomkp/waveshare-dot-deck) and
-Dot Face (garmin-dots): white, grey and a hot orange on the AMOLED's true
-black, in chunky 5×7 type.
+fields in type big enough to read at a glance, for a data screen of its own.
+The numbers are in Roboto Condensed Bold, which the watch has built in as a
+scalable font, in white, grey and a hot orange on the AMOLED's true black,
+with [Dot Deck](https://github.com/tomkp/waveshare-dot-deck)'s palette and its dotted rules between
+them, as on Dot Face (garmin-dots).
 
 ![Running](screenshots/run.png) ![Paused, past an hour](screenshots/run-paused.png)
 
@@ -23,10 +24,10 @@ Each slot can show any of: timer, distance, pace, average pace, lap time, lap
 distance, lap pace, heart rate, average heart rate, cadence and the time of
 day. Distances and paces are in km or miles, as the watch is set.
 
-Every value takes the biggest dots that fit its room on the round screen:
-a 10px pitch at the top and bottom, about 5mm tall, and 9px in the middle,
-which is just wide enough for a pace like `5:12`. A timer past the hour or
-a pace slower than `9:59` shrinks to fit. The labels are in small dots, to
+Every value is drawn as big as fits its room on the round screen: digits
+72px tall at the top and bottom, about 5.6mm, and 67px in the middle, where
+a pace like `5:12` fills the width first. A timer past the hour or a pace
+slower than `9:59` shrinks to fit. The labels are small grey capitals, to
 leave the values the room. The timer turns hot orange while it's paused,
 and a field with no reading (pace standing still, heart rate with no
 sensor) is a dim `--`.
@@ -88,20 +89,19 @@ Connect IQ fields.
 ```
 source/
   DotRunView.mc  the data field: four slots, or one in a smaller layout
-  Layout.mc      where the slots go, and the biggest dots each value fits
+  Layout.mc      where the slots go, and the biggest size each value fits
   Fields.mc      what a slot can show, and its value as the screen shows it
   Run.mc         the activity's numbers, once a second
   Readings.mc    ...from the activity's Activity.Info
   Demo.mc        a made-up run for `sim.sh demo`
   Format.mc      times, distances and paces
   Settings.mc    which field each slot shows, and the watch's menus to pick
-  Dots.mc        the dot engine from Dot Face, a port of Dot Deck's dots.c:
-                 palette, dot sizes, 5x7 text, dotted rules
-  Font.mc        the 5x7 glyph table from Dot Deck's font5x7.c (Adafruit GFX, BSD)
+  Type.mc        the watch's Roboto Condensed Bold, at any size
 ```
 
-The activity hands the field its numbers once a second, and the field draws
-them as anti-aliased `fillCircle` dots on a grid of dot centres, around 450
-a frame. It uses about 15 kB of the 252 kB a data field gets. Each value's
-room is the part of its slot inside the round screen, worked out from the
-circle at the value's top or bottom, whichever is farther out.
+The activity hands the field its numbers once a second. Each value's room
+is the part of its slot inside the round screen, worked out from the circle
+at the top or bottom of its digits, whichever is farther out; its width is
+measured at one size and scaled, to find the biggest size that fits. A
+font size on the watch is the font's whole height, so Roboto's digits stand
+0.62 of it, measured on the simulator, rather than the 0.711 of its em.

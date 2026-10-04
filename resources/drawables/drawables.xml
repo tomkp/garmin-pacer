@@ -1,4 +1,4 @@
 <drawables>
-    <!-- scripts/icon.py draws it, in the field's dots -->
+    <!-- scripts/icon.py draws it, the field in miniature -->
     <bitmap id="LauncherIcon" filename="launcher_icon.png" dithering="none"/>
 </drawables>

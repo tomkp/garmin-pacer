@@ -4,15 +4,25 @@ import Toybox.Lang;
 import Toybox.System;
 import Toybox.WatchUi;
 
-//! Four fields of a run in big dots, laid out by Layout, each a white value
-//! with a small grey label. A timer turns hot orange while it's stopped,
-//! and a field with no reading shows a dim "--".
+//! Four fields of a run in big bold type, laid out by Layout, each a white
+//! value with a small grey label, between dim dotted rules. A timer turns
+//! hot orange while it's stopped, and a field with no reading shows a dim
+//! "--".
 //!
 //! It needs a page to itself, a one-field layout, for all four. Put in a
 //! smaller part of a page, it shows just the top slot's field.
 class DotRunView extends WatchUi.DataField {
-    //! The rules' dots
+    // Dot Deck's palette, on the AMOLED's true black
+    const DIM = 0x34363A;    // the rules, and a field with no reading
+    const GREY = 0x969AA0;   // labels
+    const WHITE = 0xF5F6F8;
+    const ACCENT = 0xFF4828; // a paused timer
+
+    //! The rules' dots, and how far apart
+    const RULE_DOT = 1.45;
     const RULE_SPACING = 10;
+    //! Between a label and its value, in a smaller part of a page
+    const LABEL_GAP = 12;
     //! Kept clear inside a smaller part of a page, off its neighbours
     const SMALL_MARGIN = 8;
 
@@ -57,26 +67,33 @@ class DotRunView extends WatchUi.DataField {
     }
 
     private function drawSlot(dc as Dc, slot as Layout.Slot, field as Fields.Field) as Void {
-        var label = Fields.LABELS[field];
-        var at = Layout.place(slot, label, Layout.LABEL_Y[slot], [Layout.LABEL_SIZE]);
-        Dots.textCentre(dc, at[1], at[2], label, at[0], Dots.GREY);
+        var across = Layout.slotAcross(slot);
+        var labelY = Layout.LABEL_Y[slot];
+        var labelX = Layout.centre(across, labelY, Type.capHeight(Layout.LABEL_SIZE) / 2);
+        Type.draw(dc, labelX, labelY, Fields.LABELS[field], Layout.LABEL_SIZE, GREY);
 
         var value = Fields.value(field, _run, _lapStart);
         var shown = value != null ? value : "--";
-        at = Layout.place(slot, shown, Layout.VALUE_Y[slot], Layout.VALUE_SIZES);
-        Dots.textCentre(dc, at[1], at[2], shown, at[0], colour(field, value));
+        var valueY = Layout.VALUE_Y[slot];
+        var size = Layout.fit(across, valueY, Layout.VALUE_HEIGHT[slot], Type.measure(dc, shown));
+        var valueX = Layout.centre(across, valueY, Type.capHeight(size) / 2);
+        Type.draw(dc, valueX, valueY, shown, size, colour(field, value));
     }
 
     //! Dim dotted rules across, between the top, middle and bottom, and down
     //! between the middle two, stopping short of the screen's edge.
     private function drawRules(dc as Dc) as Void {
+        dc.setColor(DIM, Graphics.COLOR_TRANSPARENT);
         for (var i = 0; i < Layout.RULE_Y.size(); i++) {
             var y = Layout.RULE_Y[i];
             var half = Layout.halfWidth(y, 0) - 2 * RULE_SPACING;
-            Dots.rule(dc, Layout.CX - half, Layout.CX + half, y, RULE_SPACING, Dots.S, Dots.DIM);
+            for (var x = Layout.CX - half; x <= Layout.CX + half; x += RULE_SPACING) {
+                dc.fillCircle(x, y, RULE_DOT);
+            }
         }
-        Dots.ruleDown(dc, Layout.CX, Layout.RULE_Y[0] + RULE_SPACING, Layout.RULE_Y[1] - RULE_SPACING,
-                      RULE_SPACING, Dots.S, Dots.DIM);
+        for (var y = Layout.RULE_Y[0] + RULE_SPACING; y <= Layout.RULE_Y[1] - RULE_SPACING; y += RULE_SPACING) {
+            dc.fillCircle(Layout.CX, y, RULE_DOT);
+        }
     }
 
     //! In a smaller part of a page, the field's label over its value, in the
@@ -93,24 +110,17 @@ class DotRunView extends WatchUi.DataField {
         var y0 = origin(flags & OBSCURE_TOP, flags & OBSCURE_BOTTOM, settings.screenHeight, height);
         var across = [x0 + SMALL_MARGIN, x0 + width - SMALL_MARGIN] as [Number, Number];
 
-        var label = Fields.LABELS[field];
         var value = Fields.value(field, _run, _lapStart);
         var shown = value != null ? value : "--";
-        var labelHeight = Dots.height(Layout.LABEL_SIZE) + 4 * Dots.pitch(Dots.S);
+        var labelHalf = Type.capHeight(Layout.LABEL_SIZE) / 2;
+        var labelBlock = 2 * labelHalf + LABEL_GAP;
+        var valueY = y0 + (height + labelBlock) / 2;
+        var size = Layout.fit(across, valueY, (height - labelBlock) * 0.75, Type.measure(dc, shown));
+        var valueHalf = Type.capHeight(size) / 2;
+        var labelY = valueY - valueHalf - LABEL_GAP - labelHalf;
 
-        var sizes = [Dots.XL, Dots.L10, Dots.L9, Dots.L, Dots.M7, Dots.M, Dots.S] as Array<Dots.Size>;
-        var size = Dots.S;
-        for (var i = 0; i < sizes.size(); i++) {
-            var blockHeight = labelHeight + Dots.height(sizes[i]) + 2 * Dots.RADIUS[sizes[i]];
-            if (blockHeight <= height * 0.8 && Layout.fits(across, shown, valueY(y0, height, labelHeight, sizes[i]), sizes[i])) {
-                size = sizes[i];
-                break;
-            }
-        }
-        var valueAt = Layout.placeAt(across, valueY(y0, height, labelHeight, size), size);
-        var labelAt = Layout.placeAt(across, valueAt[2] - labelHeight + Dots.height(Layout.LABEL_SIZE) / 2, Layout.LABEL_SIZE);
-        Dots.textCentre(dc, labelAt[1] - x0, labelAt[2] - y0, label, Layout.LABEL_SIZE, Dots.GREY);
-        Dots.textCentre(dc, valueAt[1] - x0, valueAt[2] - y0, shown, size, colour(field, value));
+        Type.draw(dc, Layout.centre(across, labelY, labelHalf) - x0, labelY - y0, Fields.LABELS[field], Layout.LABEL_SIZE, GREY);
+        Type.draw(dc, Layout.centre(across, valueY, valueHalf) - x0, valueY - y0, shown, size, colour(field, value));
     }
 
     //! Where a part of the page starts across (or down) the screen: at the
@@ -125,20 +135,13 @@ class DotRunView extends WatchUi.DataField {
         return (screen - size) / 2;
     }
 
-    //! The middle of the value, when it's in `size` under the label, both
-    //! centred down a part of the page `height` tall from `y0`.
-    private function valueY(y0 as Number, height as Number, labelHeight as Number, size as Dots.Size) as Number {
-        var valueHeight = Dots.height(size);
-        return y0 + (height - labelHeight - valueHeight) / 2 + labelHeight + valueHeight / 2;
-    }
-
     private function colour(field as Fields.Field, value as String?) as Number {
         if (value == null) {
-            return Dots.DIM;
+            return DIM;
         }
         if (_run.paused && Fields.isTimer(field)) {
-            return Dots.ACCENT;
+            return ACCENT;
         }
-        return Dots.WHITE;
+        return WHITE;
     }
 }

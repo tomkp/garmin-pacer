@@ -2,8 +2,8 @@ import Toybox.Application;
 import Toybox.Lang;
 import Toybox.WatchUi;
 
-//! A data field in Dot Deck's dot matrix: four fields of a run, big enough
-//! to read at a glance.
+//! A data field with four fields of a run, in type big enough to read at a
+//! glance.
 class DotRunApp extends Application.AppBase {
     function initialize() {
         AppBase.initialize();
