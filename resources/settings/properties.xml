@@ -1,0 +1,8 @@
+<properties>
+    <!-- The field each slot shows, from Fields.Field: timer, pace, average
+         pace and distance -->
+    <property id="Top" type="number">0</property>
+    <property id="Left" type="number">2</property>
+    <property id="Right" type="number">3</property>
+    <property id="Bottom" type="number">1</property>
+</properties>

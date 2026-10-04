@@ -1,0 +1,64 @@
+<!-- The phone's settings for Dot Run (on the watch, Settings.mc has the
+     same in a menu): the field in each slot. -->
+<settings>
+    <setting propertyKey="@Properties.Top" title="@Strings.Top">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Timer</listEntry>
+            <listEntry value="1">@Strings.Distance</listEntry>
+            <listEntry value="2">@Strings.Pace</listEntry>
+            <listEntry value="3">@Strings.AveragePace</listEntry>
+            <listEntry value="4">@Strings.LapTime</listEntry>
+            <listEntry value="5">@Strings.LapDistance</listEntry>
+            <listEntry value="6">@Strings.LapPace</listEntry>
+            <listEntry value="7">@Strings.HeartRate</listEntry>
+            <listEntry value="8">@Strings.AverageHeartRate</listEntry>
+            <listEntry value="9">@Strings.Cadence</listEntry>
+            <listEntry value="10">@Strings.TimeOfDay</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Left" title="@Strings.Left">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Timer</listEntry>
+            <listEntry value="1">@Strings.Distance</listEntry>
+            <listEntry value="2">@Strings.Pace</listEntry>
+            <listEntry value="3">@Strings.AveragePace</listEntry>
+            <listEntry value="4">@Strings.LapTime</listEntry>
+            <listEntry value="5">@Strings.LapDistance</listEntry>
+            <listEntry value="6">@Strings.LapPace</listEntry>
+            <listEntry value="7">@Strings.HeartRate</listEntry>
+            <listEntry value="8">@Strings.AverageHeartRate</listEntry>
+            <listEntry value="9">@Strings.Cadence</listEntry>
+            <listEntry value="10">@Strings.TimeOfDay</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Right" title="@Strings.Right">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Timer</listEntry>
+            <listEntry value="1">@Strings.Distance</listEntry>
+            <listEntry value="2">@Strings.Pace</listEntry>
+            <listEntry value="3">@Strings.AveragePace</listEntry>
+            <listEntry value="4">@Strings.LapTime</listEntry>
+            <listEntry value="5">@Strings.LapDistance</listEntry>
+            <listEntry value="6">@Strings.LapPace</listEntry>
+            <listEntry value="7">@Strings.HeartRate</listEntry>
+            <listEntry value="8">@Strings.AverageHeartRate</listEntry>
+            <listEntry value="9">@Strings.Cadence</listEntry>
+            <listEntry value="10">@Strings.TimeOfDay</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Bottom" title="@Strings.Bottom">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Timer</listEntry>
+            <listEntry value="1">@Strings.Distance</listEntry>
+            <listEntry value="2">@Strings.Pace</listEntry>
+            <listEntry value="3">@Strings.AveragePace</listEntry>
+            <listEntry value="4">@Strings.LapTime</listEntry>
+            <listEntry value="5">@Strings.LapDistance</listEntry>
+            <listEntry value="6">@Strings.LapPace</listEntry>
+            <listEntry value="7">@Strings.HeartRate</listEntry>
+            <listEntry value="8">@Strings.AverageHeartRate</listEntry>
+            <listEntry value="9">@Strings.Cadence</listEntry>
+            <listEntry value="10">@Strings.TimeOfDay</listEntry>
+        </settingConfig>
+    </setting>
+</settings>

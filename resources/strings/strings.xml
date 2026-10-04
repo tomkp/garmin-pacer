@@ -1,0 +1,22 @@
+<strings>
+    <string id="AppName">Dot Run</string>
+
+    <!-- The four slots, in settings -->
+    <string id="Top">Top</string>
+    <string id="Left">Middle left</string>
+    <string id="Right">Middle right</string>
+    <string id="Bottom">Bottom</string>
+
+    <!-- What a slot can show: Fields.mc has them in this order -->
+    <string id="Timer">Timer</string>
+    <string id="Distance">Distance</string>
+    <string id="Pace">Pace</string>
+    <string id="AveragePace">Average pace</string>
+    <string id="LapTime">Lap time</string>
+    <string id="LapDistance">Lap distance</string>
+    <string id="LapPace">Lap pace</string>
+    <string id="HeartRate">Heart rate</string>
+    <string id="AverageHeartRate">Average heart rate</string>
+    <string id="Cadence">Cadence</string>
+    <string id="TimeOfDay">Time of day</string>
+</strings>

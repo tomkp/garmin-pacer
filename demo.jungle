@@ -1,0 +1,3 @@
+# Built on top of monkey.jungle by `scripts/sim.sh demo`: a made-up run in
+# place of the activity's.
+base.excludeAnnotations = live
