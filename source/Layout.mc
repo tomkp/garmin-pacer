@@ -20,8 +20,8 @@ module Layout {
 
     const CX = 195;
     const CY = 195;
-    //! How far from the centre text can go: the screen's edge, less a margin.
-    const EDGE = 188;
+    //! How far from the centre text can go: inside the ring, with a margin.
+    const EDGE = 186;
     //! The room either side of the rule between the middle two
     const GUTTER = 10;
     //! Kept clear either side of a value, besides the gutter and edge
@@ -35,6 +35,17 @@ module Layout {
     const LABEL_SIZE = 24;
     //! The smallest a value goes
     const MIN_SIZE = 24;
+    //! The ring of the plan's sections, round the screen's edge (its outer
+    //! pixel past it), and the degrees between sections
+    const RING_RADIUS = 192;
+    const RING_WIDTH = 8;
+    const RING_GAP = 4;
+
+    //! The angle round the ring, clockwise from the top, `metres` into a race
+    //! of `distance`, in Dc.drawArc's degrees: anticlockwise from 3 o'clock.
+    function ringAngle(metres as Number, distance as Number) as Float {
+        return 90 - 360.0 * metres / distance;
+    }
 
     //! The x's a slot's text has to stay between, before the screen's edge.
     function slotAcross(slot as Slot) as [Number, Number] {

@@ -7,8 +7,12 @@ import Toybox.WatchUi;
 //! Four fields of a run in big bold type, laid out by Layout, each a white
 //! value with a small grey label, between dim dotted rules. A timer turns
 //! hot orange while it's stopped, and a field with no reading shows a dim
-//! "--". With a target pace set, average pace is green on it or faster and
-//! hot orange behind it.
+//! "--".
+//!
+//! With a target pace set, the run has a Plan, in 5K sections: average pace
+//! is blue ahead of the plan, green on it and hot orange behind it, and a
+//! ring of the sections round the edge fills as the run goes, each section
+//! coloured the same way by how it went against its own pace.
 //!
 //! It needs a page to itself, a one-field layout, for all four. Put in a
 //! smaller part of a page, it shows just the top slot's field.
@@ -17,8 +21,11 @@ class PacerView extends WatchUi.DataField {
     const DIM = 0x34363A;    // the rules, and a field with no reading
     const GREY = 0x969AA0;   // labels
     const WHITE = 0xF5F6F8;
-    const ACCENT = 0xFF4828; // a paused timer, or behind the target pace
-    const GREEN = 0x4ADE80;  // on the target pace
+    const ACCENT = 0xFF4828; // a paused timer, or behind the plan
+    const GREEN = 0x4ADE80;  // on the plan
+    const BLUE = 0x60A5FA;   // ahead of the plan
+    //! By Plan.Status
+    const STATUS = [BLUE, GREEN, ACCENT] as Array<Number>;
 
     //! The rules' dots, and how far apart
     const RULE_DOT = 1.45;
@@ -31,6 +38,9 @@ class PacerView extends WatchUi.DataField {
     private var _run as Run = new Run();
     //! The run as it was when the lap began
     private var _lapStart as Run = new Run();
+    //! From the settings, read each second; null with no target pace
+    private var _plan as Plan? = null;
+    private var _splits as Splits = new Splits();
 
     function initialize() {
         DataField.initialize();
@@ -38,6 +48,10 @@ class PacerView extends WatchUi.DataField {
 
     function compute(info as Activity.Info) as Void {
         _run = Readings.run(info);
+        _plan = Settings.plan(Settings.split());
+        if (_plan != null) {
+            _splits.update(_run, _plan);
+        }
     }
 
     function onTimerLap() as Void {
@@ -49,6 +63,7 @@ class PacerView extends WatchUi.DataField {
 
     function onTimerReset() as Void {
         _lapStart = new Run();
+        _splits = new Splits();
     }
 
     function onUpdate(dc as Dc) as Void {
@@ -62,6 +77,7 @@ class PacerView extends WatchUi.DataField {
             return;
         }
         drawRules(dc);
+        drawSections(dc);
         for (var i = 0; i < Layout.SLOTS; i++) {
             var slot = i as Layout.Slot;
             drawSlot(dc, slot, Settings.field(slot));
@@ -74,7 +90,7 @@ class PacerView extends WatchUi.DataField {
         var labelX = Layout.centre(across, labelY, Type.capHeight(Layout.LABEL_SIZE) / 2);
         Type.draw(dc, labelX, labelY, Fields.LABELS[field], Layout.LABEL_SIZE, GREY);
 
-        var value = Fields.value(field, _run, _lapStart);
+        var value = Fields.value(field, _run, _lapStart, _plan);
         var shown = value != null ? value : "--";
         var valueY = Layout.VALUE_Y[slot];
         var size = Layout.fit(across, valueY, Layout.VALUE_HEIGHT[slot], Type.measure(dc, shown));
@@ -98,6 +114,39 @@ class PacerView extends WatchUi.DataField {
         }
     }
 
+    //! The plan's sections in a ring round the edge, clockwise from the top,
+    //! each as long as its distance: the part run in the colour of how the
+    //! section is going, or went, and the rest dim.
+    private function drawSections(dc as Dc) as Void {
+        var plan = _plan;
+        if (plan == null) {
+            return;
+        }
+        dc.setPenWidth(Layout.RING_WIDTH);
+        for (var k = 0; k < plan.sections(); k++) {
+            var from = Layout.ringAngle(plan.start(k), plan.distance) - Layout.RING_GAP / 2.0;
+            var to = Layout.ringAngle(plan.end(k), plan.distance) + Layout.RING_GAP / 2.0;
+            var run = (_run.distance - plan.start(k)) / plan.length(k);
+            var reached = from - (from - to) * (run < 0 ? 0 : run > 1 ? 1 : run);
+            var status = _splits.status(k, _run, plan);
+            if (status != null) {
+                drawArc(dc, from, reached, STATUS[status]);
+            }
+            drawArc(dc, reached, to, DIM);
+        }
+        dc.setPenWidth(1);
+    }
+
+    //! Clockwise, from and to in degrees, skipping one too short to see (as
+    //! an arc that starts where it ends is a whole circle)
+    private function drawArc(dc as Dc, from as Float, to as Float, colour as Number) as Void {
+        if (from - to < 1) {
+            return;
+        }
+        dc.setColor(colour, Graphics.COLOR_TRANSPARENT);
+        dc.drawArc(Layout.CX, Layout.CY, Layout.RING_RADIUS, Graphics.ARC_CLOCKWISE, from, to);
+    }
+
     //! In a smaller part of a page, the field's label over its value, in the
     //! middle of the part, the value as big as fits the part and the round
     //! screen. The part's place on the screen comes from the edges the
@@ -112,7 +161,7 @@ class PacerView extends WatchUi.DataField {
         var y0 = origin(flags & OBSCURE_TOP, flags & OBSCURE_BOTTOM, settings.screenHeight, height);
         var across = [x0 + SMALL_MARGIN, x0 + width - SMALL_MARGIN] as [Number, Number];
 
-        var value = Fields.value(field, _run, _lapStart);
+        var value = Fields.value(field, _run, _lapStart, _plan);
         var shown = value != null ? value : "--";
         var labelHalf = Type.capHeight(Layout.LABEL_SIZE) / 2;
         var labelBlock = 2 * labelHalf + LABEL_GAP;
@@ -144,9 +193,9 @@ class PacerView extends WatchUi.DataField {
         if (_run.paused && Fields.isTimer(field)) {
             return ACCENT;
         }
-        var onTarget = Fields.onTarget(field, _run, Settings.targetPace());
-        if (onTarget != null) {
-            return onTarget ? GREEN : ACCENT;
+        var status = Fields.status(field, _run, _plan);
+        if (status != null) {
+            return STATUS[status];
         }
         return WHITE;
     }

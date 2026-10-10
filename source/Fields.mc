@@ -15,29 +15,33 @@ module Fields {
         HEART_RATE,
         AVERAGE_HEART_RATE,
         CADENCE,
-        TIME_OF_DAY
+        TIME_OF_DAY,
+        TARGET
     }
 
     //! On the screen
     const LABELS = [
         "TIMER", "DISTANCE", "PACE", "AVG PACE", "LAP TIME", "LAP DIST", "LAP PACE",
-        "HEART", "AVG HEART", "CADENCE", "TIME"
+        "HEART", "AVG HEART", "CADENCE", "TIME", "TARGET"
     ] as Array<String>;
-    const COUNT = 11;
+    const COUNT = 12;
+    //! Metres run before average pace is judged
+    const START = 100;
 
     //! In the settings
     function name(field as Field) as ResourceId {
         return [
             Rez.Strings.Timer, Rez.Strings.Distance, Rez.Strings.Pace, Rez.Strings.AveragePace,
             Rez.Strings.LapTime, Rez.Strings.LapDistance, Rez.Strings.LapPace,
-            Rez.Strings.HeartRate, Rez.Strings.AverageHeartRate, Rez.Strings.Cadence, Rez.Strings.TimeOfDay
+            Rez.Strings.HeartRate, Rez.Strings.AverageHeartRate, Rez.Strings.Cadence, Rez.Strings.TimeOfDay,
+            Rez.Strings.Target
         ][field];
     }
 
     //! The field's value as the screen shows it, or null if there's no
     //! reading. The lap's are counted from `lapStart`, the run as it was
-    //! when the lap began.
-    function value(field as Field, run as Run, lapStart as Run) as String? {
+    //! when the lap began; the target is the pace `plan` has for this 5K.
+    function value(field as Field, run as Run, lapStart as Run, plan as Plan?) as String? {
         var settings = System.getDeviceSettings();
         var distanceUnit = unit(settings.distanceUnits);
         var paceUnit = unit(settings.paceUnits);
@@ -67,19 +71,20 @@ module Fields {
             case TIME_OF_DAY:
                 var clock = System.getClockTime();
                 return Format.clock(clock.hour, clock.min, settings.is24Hour);
+            case TARGET:
+                return plan != null ? Format.minutes(plan.pace(plan.section(run.distance))) : null;
         }
         return null;
     }
 
-    //! Whether average pace is on `target`, the seconds a km or mile it
-    //! should be: at it or faster, to the second it shows. Null for other
-    //! fields, or with no target or pace.
-    function onTarget(field as Field, run as Run, target as Number?) as Boolean? {
-        if (field != AVERAGE_PACE || target == null) {
+    //! Whether average pace is ahead of `plan`, on it or behind it: the run's
+    //! time against the plan's for its distance. Null for other fields, with
+    //! no plan, or over the first START metres, while GPS settles.
+    function status(field as Field, run as Run, plan as Plan?) as Plan.Status? {
+        if (field != AVERAGE_PACE || plan == null || run.distance < START) {
             return null;
         }
-        var seconds = Format.paceSeconds(run.averageSpeed, unit(System.getDeviceSettings().paceUnits));
-        return seconds != null ? seconds <= target : null;
+        return plan.judge(run.timer / 1000.0, plan.time(run.distance));
     }
 
     //! Whether the field counts time, and so stops when the timer does.

@@ -2,18 +2,23 @@
 
 A data field for runs on the Garmin Forerunner 165 (and 165 Music): four
 fields in type big enough to read at a glance, for a data screen of its own,
-with average pace green or orange against a target pace.
+and a plan to pace a race by: 5K sections, each a few seconds faster than
+the last, in a ring round the edge, with average pace and each 5K blue
+ahead of the plan, green on it and hot orange behind it.
 The numbers are in Roboto Condensed Bold, which the watch has built in as a
 scalable font, in white, grey and a hot orange on the AMOLED's true black,
 with [Dot Deck](https://github.com/tomkp/waveshare-dot-deck)'s palette and its dotted rules between
 them, as on Dot Face (garmin-dots).
 
-![On target](screenshots/run.png) ![Behind](screenshots/run-behind.png) ![Paused](screenshots/run-paused.png)
+![On the plan](screenshots/run.png) ![Behind](screenshots/run-behind.png) ![Ahead](screenshots/run-ahead.png) ![Paused](screenshots/run-paused.png)
 
 `scripts/sim.sh demo` on the simulator, at the watch's 390 by 390: two
-thirds of a sub-1:40 half marathon, averaging 4:39 a km. Against a 4:40
-target pace that's on track, and against 4:35 it's behind. On the right,
-paused: the timer turns hot orange, and pace, standing still, is a dim `--`.
+thirds of a half marathon, 14.20 km in 1:05:25, averaging 4:36 a km.
+Against a 4:34 target 3 seconds faster each 5K (4:39, 4:36, 4:33...) it's
+on the plan, though the first 5K went out fast, in blue, and the third is
+going slow, in hot orange. Against a 4:30 target it's behind, and against
+4:40 ahead. On the right, paused: the timer turns hot orange, and pace,
+standing still, is a dim `--`.
 
 | | Shows, to begin with |
 |---|---|
@@ -23,13 +28,13 @@ paused: the timer turns hot orange, and pace, standing still, is a dim `--`.
 | **Bottom** | **TIMER**, the activity's timer, across the screen to keep it big past the hour |
 
 Each slot can show any of: timer, distance, pace, average pace, lap time, lap
-distance, lap pace, heart rate, average heart rate, cadence and the time of
-day. Distances and paces are in km or miles, as the watch is set.
+distance, lap pace, heart rate, average heart rate, cadence, the time of
+day and the plan's target pace for this 5K. Distances and paces are in km or miles, as the watch is set.
 
 Every value is drawn as big as fits its room on the round screen: digits
-72px tall at the top and bottom, about 5.6mm, and 67px in the middle, where
+72px tall at the top and bottom, about 5.6mm, and 65px in the middle, where
 a pace like `4:44` fills the width first. Longer values shrink to fit: a
-timer past the hour to 61px, a two-figure distance like `21.10` to 52px. The labels are small grey capitals, to
+timer past the hour to 60px, a two-figure distance like `21.10` to 51px. The labels are small grey capitals, to
 leave the values the room. The timer turns hot orange while it's paused,
 and a field with no reading (pace standing still, heart rate with no
 sensor) is a dim `--`.
@@ -38,25 +43,49 @@ It's made for a one-field layout, where it has the whole screen. In a
 smaller part of a data screen it shows only the top slot's field, fitted
 to that part.
 
-### Target pace
+### The plan
 
-With a target pace set, average pace is green while it's on the target or
-faster, and hot orange while it's behind, as in the first two pictures. It's
-judged on the number shown, so `4:40` against a 4:40 target is green and
-`4:41` is orange. A sub-1:40 half needs 4:44 a km; a 4:40 target finishes
-in about 1:38:30, which leaves room for the watch's distance running a
-little long, as GPS distance usually does over a race. The target is
-in the watch's pace units, a km or a mile, and it's off to begin with.
+With a target pace set, Pacer plans the race in 5K sections, each a few
+seconds a km faster than the one before, for a negative split, centred on
+the target so the race as a whole averages it. A 4:34 half marathon 3
+seconds faster each 5K runs them at 4:39, 4:36, 4:33 and 4:30, and the last
+1.1 km at 4:27. Even, to begin with, runs it all at the target.
 
-### Changing the fields and the target
+Average pace is judged against the plan by the clock: the run's time
+against the plan's for the same distance. Within 10 seconds of it either
+way it's green, more than 10 seconds ahead it's blue, and more than 10
+behind it's hot orange. That's lenient early, when 10 seconds is a lot of
+pace (at 2 km, 5 seconds a km), and strict late, when it isn't (at 20 km,
+half a second a km). With a negative split, going out at the target pace is
+blue: too fast for the plan.
+
+The ring round the edge is the race's 5K sections, clockwise from the top,
+each as long as its distance, so a half marathon's last 1.1 km is a short
+one. It fills as the run goes, each section in the colour of how it's
+going, or went, against its own pace, by the same 10 seconds; the rest is
+dim. The target field, if a slot shows it, is the pace for the 5K you're in.
+
+It all goes by the watch's distance, which GPS usually measures long over a
+race: a half marathon often comes to 21.3 or 21.4 km. The watch then
+reaches 21.1 km before the finish, and the plan goes on past it at the last
+section's pace. At 21.4 km, a 4:34 average on the watch finishes in about
+1:37:45, and 4:38 in about 1:39:10, inside 1:40.
+
+The target and the split are in the watch's pace units, a km or a mile; the
+sections are 5 km either way. The target is off to begin with, and with no
+target there's no plan, no ring and no colours.
+
+### Changing the fields and the plan
 
 On the watch: in the activity's settings, Garmin puts a data field's
-settings under **Connect IQ**. There, Pacer lists the four slots and the
-target pace. Each slot opens the list of fields; the target opens its
-minutes, then its seconds in steps of 5, or Off. From the phone, the
-Connect IQ app has the same settings (the target as a number of seconds,
-280 for 4:40), but only for an app installed from the store, not for a
-`.prg` copied onto the watch.
+settings under **Connect IQ**. There, Pacer lists the four slots, the
+target pace, the negative split and the race. Each slot opens the list of
+fields; the target opens its minutes, then its seconds, or Off; the negative split opens Even or 1 to 10 seconds faster each 5K, each
+with the 5K paces it makes of the target; and the race opens 5K, 10K, half
+marathon (to begin with) and marathon. From the phone, the Connect IQ app
+has the same settings (the target and the split as numbers of seconds, 274
+for 4:34), but only for an app installed from the store, not for a `.prg`
+copied onto the watch.
 
 On the simulator: Settings → Trigger App Settings opens the watch's menu,
 Settings → Units Display switches between km and miles, and Data Fields →

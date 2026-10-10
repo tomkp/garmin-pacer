@@ -12,6 +12,17 @@
     <string id="TargetPaceSeconds">Target average pace, in seconds a km or mile (280 for 4:40; 0 for none)</string>
     <string id="Off">Off</string>
 
+    <!-- The plan, in settings: how much faster each 5K is, and the race -->
+    <string id="NegativeSplit">Negative split</string>
+    <string id="NegativeSplitSeconds">Negative split: seconds a km or mile faster each 5K (0 for an even pace)</string>
+    <string id="Even">Even</string>
+    <string id="SplitSeconds">-$1$ sec each 5K</string>
+    <string id="Race">Race</string>
+    <string id="Race5K">5K</string>
+    <string id="Race10K">10K</string>
+    <string id="HalfMarathon">Half marathon</string>
+    <string id="Marathon">Marathon</string>
+
     <!-- What a slot can show: Fields.mc has them in this order -->
     <string id="Timer">Timer</string>
     <string id="Distance">Distance</string>
@@ -24,4 +35,5 @@
     <string id="AverageHeartRate">Average heart rate</string>
     <string id="Cadence">Cadence</string>
     <string id="TimeOfDay">Time of day</string>
+    <string id="Target">Target pace for this 5K</string>
 </strings>

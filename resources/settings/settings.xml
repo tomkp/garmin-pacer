@@ -1,5 +1,6 @@
 <!-- The phone's settings for Pacer (on the watch, Settings.mc has the
-     same in menus): the field in each slot, and the target pace. -->
+     same in menus): the field in each slot, and the plan: the target pace,
+     the negative split and the race. -->
 <settings>
     <setting propertyKey="@Properties.Top" title="@Strings.Top">
         <settingConfig type="list">
@@ -14,6 +15,7 @@
             <listEntry value="8">@Strings.AverageHeartRate</listEntry>
             <listEntry value="9">@Strings.Cadence</listEntry>
             <listEntry value="10">@Strings.TimeOfDay</listEntry>
+            <listEntry value="11">@Strings.Target</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.Left" title="@Strings.Left">
@@ -29,6 +31,7 @@
             <listEntry value="8">@Strings.AverageHeartRate</listEntry>
             <listEntry value="9">@Strings.Cadence</listEntry>
             <listEntry value="10">@Strings.TimeOfDay</listEntry>
+            <listEntry value="11">@Strings.Target</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.Right" title="@Strings.Right">
@@ -44,6 +47,7 @@
             <listEntry value="8">@Strings.AverageHeartRate</listEntry>
             <listEntry value="9">@Strings.Cadence</listEntry>
             <listEntry value="10">@Strings.TimeOfDay</listEntry>
+            <listEntry value="11">@Strings.Target</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.Bottom" title="@Strings.Bottom">
@@ -59,9 +63,21 @@
             <listEntry value="8">@Strings.AverageHeartRate</listEntry>
             <listEntry value="9">@Strings.Cadence</listEntry>
             <listEntry value="10">@Strings.TimeOfDay</listEntry>
+            <listEntry value="11">@Strings.Target</listEntry>
         </settingConfig>
     </setting>
     <setting propertyKey="@Properties.TargetPace" title="@Strings.TargetPaceSeconds">
         <settingConfig type="numeric" min="0" max="3599"/>
+    </setting>
+    <setting propertyKey="@Properties.NegativeSplit" title="@Strings.NegativeSplitSeconds">
+        <settingConfig type="numeric" min="0" max="10"/>
+    </setting>
+    <setting propertyKey="@Properties.Race" title="@Strings.Race">
+        <settingConfig type="list">
+            <listEntry value="5000">@Strings.Race5K</listEntry>
+            <listEntry value="10000">@Strings.Race10K</listEntry>
+            <listEntry value="21098">@Strings.HalfMarathon</listEntry>
+            <listEntry value="42195">@Strings.Marathon</listEntry>
+        </settingConfig>
     </setting>
 </settings>
