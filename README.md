@@ -26,11 +26,8 @@ with dotted rules between them, as on
 
 ## Install it
 
-You need the watch, its USB cable and a computer. It takes about two
-minutes, and there's nothing to build.
-
-Pacer is also on its way to Garmin's Connect IQ store, where it's awaiting
-approval. Until it's there, this is the way.
+Pacer is awaiting approval for Garmin's Connect IQ store. Until then, it
+goes onto the watch over USB, from a computer.
 
 **1. Download the file for your watch**
 
@@ -39,8 +36,8 @@ approval. Until it's there, this is the way.
 | Forerunner 165 | [Pacer-fr165.prg](https://github.com/tomkp/garmin-pacer/releases/latest/download/Pacer-fr165.prg) |
 | Forerunner 165 Music | [Pacer-fr165m.prg](https://github.com/tomkp/garmin-pacer/releases/latest/download/Pacer-fr165m.prg) |
 
-Not sure which you have? The Music is the one that can store songs. The
-model is on the box, and on the watch under Settings → System → About.
+The Music is the model that can store songs. The model's name is on the
+box, and on the watch under Settings → System → About.
 
 **2. Plug the watch into the computer**
 
@@ -63,19 +60,18 @@ field**, and for that field pick **Connect IQ** → **Pacer**.
 Pacer is made for a one-field layout, where it has the whole screen. In a
 smaller part of a data screen it shows only the top slot's field.
 
-Now start a run and scroll to that screen: you'll see average pace, pace,
-distance and the timer. To get the plan, the ring and the colours,
-[set it up for a race](#set-it-up-for-a-race).
+Start a run and scroll to that screen, and it shows average pace, pace,
+distance and the timer. The plan, the ring and the colours need a target
+pace: see [Set it up for a race](#set-it-up-for-a-race).
 
-**Not there?** The usual cause is the file for the other model: delete it
-from `GARMIN/APPS` and copy the right one. To
-remove Pacer, delete `Pacer-fr165.prg` (or `-fr165m`) from `GARMIN/APPS`
+If it isn't in the list, the file is probably the one for the other
+model: delete it from `GARMIN/APPS` and copy the right one. To remove Pacer, delete `Pacer-fr165.prg` (or `-fr165m`) from `GARMIN/APPS`
 the same way you copied it.
 
 ## Set it up for a race
 
-Pacer needs three things: the **race**, a **target pace** and, if you want
-one, a **negative split**. They're on the watch, in the same activity
+The plan has three settings: the **race**, a **target pace** and a
+**negative split**. They're on the watch, in the same activity
 settings as the data screens, under **Connect IQ** (where Garmin puts a
 data field's settings) → **Pacer**.
 
@@ -117,10 +113,10 @@ see the plan before you pick it. This one is:
 |---|---|---|---|---|---|
 | Pace | 5:00 | 4:57 | 4:54 | 4:51 | 4:48 |
 
-On the day, the ring round the edge has five sections, the last one short.
-Start out at 5:00 and keep the big number at the top green. Blue early on
-means you've gone out too fast for the plan; hot orange means you're
-behind it. Prefer to run it all at one pace? Choose **Even**.
+In the race, the ring round the edge has five sections, the last one
+short. Run the first 5K at 5:00 and keep average pace, at the top, green.
+Blue in the first few kilometres is too fast for the plan, and hot orange
+is behind it. For one pace throughout, choose **Even**.
 
 ### Example: a 5K in 25:00
 
@@ -131,8 +127,8 @@ behind it. Prefer to run it all at one pace? Choose **Even**.
 | **Negative split** | Even |
 
 A 5K is a single section, so there's nothing to split and the ring is one
-arc that fills as you run. The plan is the target pace throughout: keep
-average pace green and you're on for 25:00.
+arc that fills as you run. The plan is the target pace throughout, and average
+pace stays green while the run is within 10 seconds of it.
 
 A 10K is two sections, so a negative split there makes the second 5K
 quicker than the first.
@@ -142,9 +138,9 @@ quicker than the first.
 The same menu lists the four slots (top, middle left, middle right,
 bottom). Each can show any of: timer, distance, pace, average pace, lap
 time, lap distance, lap pace, heart rate, average heart rate, cadence, the
-time of day and the plan's target pace for this 5K. A useful change for a
-race with a negative split: put **Target pace for this 5K** in the middle
-left, so the pace to run now is always on the screen.
+time of day and the plan's target pace for this 5K. With a negative split,
+**Target pace for this 5K** in one of the slots shows the pace the plan
+wants for the section you're in.
 
 Once Pacer is in the Connect IQ store, the Connect IQ app on your phone
 has the same settings (the target and the split as numbers of seconds, 295
@@ -283,22 +279,22 @@ font size on the watch is the font's whole height, so Roboto's digits stand
 
 ## For agents
 
-If you're an AI agent setting this up for someone, the short version:
+Notes for an AI agent setting this up for someone.
 
-- **What it is:** a Connect IQ data field in Monkey C, for the devices `fr165`
+- It's a Connect IQ data field in Monkey C, for the devices `fr165`
   and `fr165m` only.
-- **To install without building:** download `Pacer-fr165.prg` or
+- To install without building, download `Pacer-fr165.prg` or
   `Pacer-fr165m.prg` from
   `https://github.com/tomkp/garmin-pacer/releases/latest/download/` and copy it
   to `GARMIN/APPS` on the watch, which mounts over MTP (not as a disk on
   macOS).
-- **To build:** macOS, with Garmin's SDK Manager, an SDK and both devices
+- Building needs macOS, with Garmin's SDK Manager, an SDK and both devices
   downloaded, and Java. `scripts/build.sh [fr165|fr165m]` writes
   `bin/Pacer-<device>.prg`; `scripts/test.sh` runs the unit tests on the
   simulator; `scripts/sim.sh demo` runs it there with made-up data.
-- **Don't** commit `developer_key.der`, which `scripts/key.sh` makes on the
-  first build.
-- **Settings:** properties `Top`, `Left`, `Right`, `Bottom` (field per slot), `TargetPace` (seconds a km or mile, 0 for off), `NegativeSplit` (0 to 10 seconds faster each 5K) and `Race` (5000, 10000, 21098 or 42195 metres), in `resources/settings/`. On a sideloaded build they can only be changed from the watch's menu.
+- `developer_key.der`, which `scripts/key.sh` makes on the first build,
+  stays out of git.
+- The settings are the properties `Top`, `Left`, `Right`, `Bottom` (field per slot), `TargetPace` (seconds a km or mile, 0 for off), `NegativeSplit` (0 to 10 seconds faster each 5K) and `Race` (5000, 10000, 21098 or 42195 metres), in `resources/settings/`. On a sideloaded build they can only be changed from the watch's menu.
 
 ## Licence
 

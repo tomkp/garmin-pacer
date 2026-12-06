@@ -66,34 +66,31 @@ footer{color:var(--grey);font-size:.9rem}
 <p class="muted">Two thirds of a half marathon: 14.20 km in 1:05:25. The ring round the edge is the race in 5K sections, each in the colour of how it went.</p>
 <div class="rule"></div>
 <section>
-<p class="label">How it works</p>
-<h2>A plan, not only a pace</h2>
+<h2>How the plan works</h2>
 <p>Tell Pacer the race and the pace you want to average. It splits the race into 5K sections, each a few seconds faster than the last if you want a negative split, and judges you against the plan by the clock: within 10 seconds of it you're green.</p>
 <p class="muted">To begin with the four slots show average pace, pace, distance and the timer. Each can show something else: lap time, lap pace, heart rate, cadence, the time of day, or the target pace for the 5K you're in. Km or miles, as the watch is set.</p>
 </section>
 <div class="rule"></div>
 <section id="install">
-<p class="label">Install</p>
-<h2>On your watch in about two minutes</h2>
-<p class="muted">You need the watch, its USB cable and a computer. There's nothing to build.</p>
+<h2>Install it</h2>
+<p class="muted">It goes onto the watch over USB, from a computer.</p>
 <div class="buttons">
 <a class="button" href="https://github.com/tomkp/garmin-pacer/releases/latest/download/Pacer-fr165.prg">Download for Forerunner 165</a>
 <a class="button" href="https://github.com/tomkp/garmin-pacer/releases/latest/download/Pacer-fr165m.prg">Download for 165 Music</a>
 </div>
-<p class="muted">Not sure which you have? The Music is the one that can store songs. The model is on the box, and on the watch under Settings → System → About.</p>
+<p class="muted">The Music is the model that can store songs. The model's name is on the box, and on the watch under Settings → System → About.</p>
 <ol class="steps" style="margin-top:2rem">
 <li><strong>Download the file for your watch</strong>Use one of the two buttons above.</li>
 <li><strong>Plug the watch into the computer</strong>On Windows it shows up in File Explorer, like a USB stick. On a Mac it doesn't show up in Finder: install <a href="https://openmtp.ganeshrvel.com">OpenMTP</a> (free), open it, and the watch appears on the right-hand side.</li>
 <li><strong>Copy the file into <code>GARMIN/APPS</code></strong>Drag the <code>.prg</code> file into the watch's <code>GARMIN</code> → <code>APPS</code> folder. Then eject the watch and unplug it.</li>
 <li><strong>Add it to a data screen</strong>On the watch, open the settings of an activity like <b>Run</b> and go to <b>Data Screens</b>. Add a screen, set its layout to <b>one field</b>, and for that field pick <b>Connect IQ</b> → <b>Pacer</b>.</li>
 </ol>
-<p class="muted">Not there? The usual cause is the file for the other model: delete it from <code>GARMIN/APPS</code> and copy the right one.</p>
+<p class="muted">If it isn't in the list, the file is probably the one for the other model: delete it from <code>GARMIN/APPS</code> and copy the right one.</p>
 </section>
 <div class="rule"></div>
 <section id="race">
-<p class="label">Set it up for a race</p>
-<h2>Three settings and you're ready</h2>
-<p>They're on the watch, in the same activity settings as the data screens, under <b>Connect IQ</b> → <b>Pacer</b>: the <b>race</b>, a <b>target pace</b> and, if you want one, a <b>negative split</b>. With no target pace there's no plan, only the four numbers.</p>
+<h2>Set it up for a race</h2>
+<p>They're on the watch, in the same activity settings as the data screens, under <b>Connect IQ</b> → <b>Pacer</b>: the <b>race</b>, a <b>target pace</b> and a <b>negative split</b>. With no target pace there's no plan, no ring and no colours.</p>
 <div class="cards">
 <div class="card">
 <p class="label">Example</p>
@@ -103,7 +100,7 @@ footer{color:var(--grey);font-size:.9rem}
 <tr><td>Target pace</td><td>4:55</td></tr>
 <tr><td>Negative split</td><td>-3 sec each 5K</td></tr>
 </table></div>
-<p class="muted">The plan: 5:00, 4:57, 4:54, 4:51, then 4:48 for the last 1.1 km. Start at 5:00 and keep the top number green.</p>
+<p class="muted">The plan: 5:00, 4:57, 4:54, 4:51, then 4:48 for the last 1.1 km. Run the first 5K at 5:00 and keep average pace, at the top, green.</p>
 </div>
 <div class="card">
 <p class="label">Example</p>
