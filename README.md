@@ -24,48 +24,23 @@ with dotted rules between them, as on
 
 ## Putting it on your watch
 
-Pacer isn't in the Connect IQ store, so you build it and copy it onto the
-watch over USB. The scripts are for macOS.
+Pacer isn't in the Connect IQ store yet, so you copy it onto the watch
+over USB.
 
-### 1. Set up Garmin's SDK (once)
+### 1. Download it
 
-```sh
-brew install --cask connectiq-sdk-manager
-```
+From the [latest release](https://github.com/tomkp/garmin-pacer/releases/latest),
+download `Pacer-fr165.prg` for the Forerunner 165, or `Pacer-fr165m.prg`
+for the 165 Music.
 
-Then open **SDK Manager** and:
+### 2. Copy it to the watch
 
-1. sign in with a Garmin account (a free one will do);
-2. under **SDKs**, download the latest Connect IQ SDK and set it as the
-   current one;
-3. under **Devices**, download **Forerunner 165** and **Forerunner 165
-   Music**.
-
-The SDK's compiler needs Java. If `java -version` finds none,
-`brew install --cask temurin` installs one.
-
-### 2. Build it
-
-```sh
-git clone https://github.com/tomkp/garmin-pacer.git
-cd garmin-pacer
-scripts/build.sh           # bin/Pacer-fr165.prg, for the Forerunner 165
-scripts/build.sh fr165m    # bin/Pacer-fr165m.prg, for the 165 Music
-```
-
-The first build makes `developer_key.der`, the key every build is signed
-with. It's kept out of git. Keep a copy if you mean to put a build of your
-own in the Connect IQ store, which only takes updates signed with the key
-an app was first uploaded with.
-
-### 3. Copy it to the watch
-
-Plug the watch in and copy `bin/Pacer-fr165.prg` into its `GARMIN/APPS`
-folder, then unplug it. If the watch doesn't show up in Finder, it's
+Plug the watch in and copy the file into its `GARMIN/APPS` folder, then
+unplug it. If the watch doesn't show up in Finder, it's
 connecting over MTP, and [OpenMTP](https://openmtp.ganeshrvel.com) will copy
 the file.
 
-### 4. Add it to a data screen
+### 3. Add it to a data screen
 
 On the watch, in the settings of an activity like Run, edit or add a data
 screen, set its layout to one field, and pick **Pacer** from the Connect IQ
@@ -75,7 +50,7 @@ It's made for a one-field layout, where it has the whole screen. In a
 smaller part of a data screen it shows only the top slot's field, fitted
 to that part.
 
-### 5. Set a target
+### 4. Set a target
 
 The target pace is off to begin with, and with no target there's no plan,
 no ring and no colours: only the four numbers. To set one, see
@@ -149,6 +124,43 @@ target pace, the negative split and the race:
 From the phone, the Connect IQ app has the same settings (the target and
 the split as numbers of seconds, 274 for 4:34), but only for an app
 installed from the store, not for a `.prg` copied onto the watch.
+
+## Building it yourself
+
+The scripts are for macOS.
+
+### Set up Garmin's SDK (once)
+
+```sh
+brew install --cask connectiq-sdk-manager
+```
+
+Then open **SDK Manager** and:
+
+1. sign in with a Garmin account (a free one will do);
+2. under **SDKs**, download the latest Connect IQ SDK and set it as the
+   current one;
+3. under **Devices**, download **Forerunner 165** and **Forerunner 165
+   Music**.
+
+The SDK's compiler needs Java. If `java -version` finds none,
+`brew install --cask temurin` installs one.
+
+### Build it
+
+```sh
+git clone https://github.com/tomkp/garmin-pacer.git
+cd garmin-pacer
+scripts/build.sh           # bin/Pacer-fr165.prg, for the Forerunner 165
+scripts/build.sh fr165m    # bin/Pacer-fr165m.prg, for the 165 Music
+```
+
+The first build makes `developer_key.der`, the key every build is signed
+with. It's kept out of git. Keep a copy if you mean to put a build of your
+own in the Connect IQ store, which only takes updates signed with the key
+an app was first uploaded with.
+
+Then copy `bin/Pacer-fr165.prg` to the watch as above.
 
 ## Working on it
 
