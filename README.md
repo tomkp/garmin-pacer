@@ -22,39 +22,133 @@ scalable font, in white, grey and a hot orange on the AMOLED's true black,
 with dotted rules between them, as on
 [Dot Face](https://github.com/tomkp/garmin-dots).
 
-## Putting it on your watch
+**[tomkp.github.io/garmin-pacer](https://tomkp.github.io/garmin-pacer/)** · **[Install it](#install-it)** · [Set it up for a race](#set-it-up-for-a-race) · [What it shows](#what-it-shows) · [Building it yourself](#building-it-yourself)
 
-Pacer isn't in the Connect IQ store yet, so you copy it onto the watch
-over USB.
+## Install it
 
-### 1. Download it
+You need the watch, its USB cable and a computer. It takes about two
+minutes, and there's nothing to build.
 
-From the [latest release](https://github.com/tomkp/garmin-pacer/releases/latest),
-download `Pacer-fr165.prg` for the Forerunner 165, or `Pacer-fr165m.prg`
-for the 165 Music.
+Pacer is also on its way to Garmin's Connect IQ store, where it's awaiting
+approval. Until it's there, this is the way.
 
-### 2. Copy it to the watch
+**1. Download the file for your watch**
 
-Plug the watch in and copy the file into its `GARMIN/APPS` folder, then
-unplug it. If the watch doesn't show up in Finder, it's
-connecting over MTP, and [OpenMTP](https://openmtp.ganeshrvel.com) will copy
-the file.
+| Your watch | Download |
+|---|---|
+| Forerunner 165 | [Pacer-fr165.prg](https://github.com/tomkp/garmin-pacer/releases/latest/download/Pacer-fr165.prg) |
+| Forerunner 165 Music | [Pacer-fr165m.prg](https://github.com/tomkp/garmin-pacer/releases/latest/download/Pacer-fr165m.prg) |
 
-### 3. Add it to a data screen
+Not sure which you have? The Music is the one that can store songs. The
+model is on the box, and on the watch under Settings → System → About.
 
-On the watch, in the settings of an activity like Run, edit or add a data
-screen, set its layout to one field, and pick **Pacer** from the Connect IQ
-fields.
+**2. Plug the watch into the computer**
 
-It's made for a one-field layout, where it has the whole screen. In a
-smaller part of a data screen it shows only the top slot's field, fitted
-to that part.
+- **Windows:** the watch shows up in File Explorer, like a USB stick.
+- **Mac:** the watch doesn't show up in Finder. Install
+  [OpenMTP](https://openmtp.ganeshrvel.com) (free), open it, and the watch
+  appears on the right-hand side.
 
-### 4. Set a target
+**3. Copy the file into the watch's `GARMIN/APPS` folder**
 
-The target pace is off to begin with, and with no target there's no plan,
-no ring and no colours: only the four numbers. To set one, see
-[Changing the fields and the plan](#changing-the-fields-and-the-plan).
+Drag the `.prg` file you downloaded into `GARMIN` → `APPS`. Then eject the
+watch and unplug it.
+
+**4. Add it to a data screen**
+
+On the watch, open the settings of an activity like **Run** and go to
+**Data Screens**. Add a screen (or edit one), set its **layout** to **one
+field**, and for that field pick **Connect IQ** → **Pacer**.
+
+Pacer is made for a one-field layout, where it has the whole screen. In a
+smaller part of a data screen it shows only the top slot's field.
+
+Now start a run and scroll to that screen: you'll see average pace, pace,
+distance and the timer. To get the plan, the ring and the colours,
+[set it up for a race](#set-it-up-for-a-race).
+
+**Not there?** The usual cause is the file for the other model: delete it
+from `GARMIN/APPS` and copy the right one. To
+remove Pacer, delete `Pacer-fr165.prg` (or `-fr165m`) from `GARMIN/APPS`
+the same way you copied it.
+
+## Set it up for a race
+
+Pacer needs three things: the **race**, a **target pace** and, if you want
+one, a **negative split**. They're on the watch, in the same activity
+settings as the data screens, under **Connect IQ** (where Garmin puts a
+data field's settings) → **Pacer**.
+
+With no target pace there's no plan, no ring and no colours, only the four
+numbers.
+
+### What target pace to set
+
+The watch's GPS nearly always measures a race a little long: a 5K comes
+out around 5.05 km and a half marathon around 21.3 or 21.4 km. Pacer goes
+by the watch's distance, so set the target **3 or 4 seconds a km quicker**
+than your goal works out to on paper.
+
+| Goal | Pace on paper | Set the target to |
+|---|---|---|
+| 5K in 20:00 | 4:00 /km | **3:57** |
+| 5K in 25:00 | 5:00 /km | **4:57** |
+| 5K in 30:00 | 6:00 /km | **5:56** |
+| 10K in 50:00 | 5:00 /km | **4:57** |
+| Half in 1:30 | 4:16 /km | **4:12** |
+| Half in 1:45 | 4:59 /km | **4:55** |
+| Half in 2:00 | 5:41 /km | **5:37** |
+
+Those leave only a few seconds to spare. Take off another second or two
+if the course has a lot of corners or tall buildings.
+
+### Example: a half marathon in 1:45
+
+| Setting | Choose |
+|---|---|
+| **Race** | Half marathon |
+| **Target pace** | `4:__`, then `4:55` |
+| **Negative split** | -3 sec each 5K |
+
+The negative split menu shows the paces each choice gives you, so you can
+see the plan before you pick it. This one is:
+
+| Section | 0 to 5 km | 5 to 10 | 10 to 15 | 15 to 20 | Last 1.1 km |
+|---|---|---|---|---|---|
+| Pace | 5:00 | 4:57 | 4:54 | 4:51 | 4:48 |
+
+On the day, the ring round the edge has five sections, the last one short.
+Start out at 5:00 and keep the big number at the top green. Blue early on
+means you've gone out too fast for the plan; hot orange means you're
+behind it. Prefer to run it all at one pace? Choose **Even**.
+
+### Example: a 5K in 25:00
+
+| Setting | Choose |
+|---|---|
+| **Race** | 5K |
+| **Target pace** | `4:__`, then `4:57` |
+| **Negative split** | Even |
+
+A 5K is a single section, so there's nothing to split and the ring is one
+arc that fills as you run. The plan is the target pace throughout: keep
+average pace green and you're on for 25:00.
+
+A 10K is two sections, so a negative split there makes the second 5K
+quicker than the first.
+
+### Changing what the four slots show
+
+The same menu lists the four slots (top, middle left, middle right,
+bottom). Each can show any of: timer, distance, pace, average pace, lap
+time, lap distance, lap pace, heart rate, average heart rate, cadence, the
+time of day and the plan's target pace for this 5K. A useful change for a
+race with a negative split: put **Target pace for this 5K** in the middle
+left, so the pace to run now is always on the screen.
+
+Once Pacer is in the Connect IQ store, the Connect IQ app on your phone
+has the same settings (the target and the split as numbers of seconds, 295
+for 4:55). They aren't there for a file copied onto the watch.
 
 ## What it shows
 
@@ -109,25 +203,9 @@ section's pace. At 21.4 km, a 4:34 average on the watch finishes in about
 The target and the split are in the watch's pace units, a km or a mile; the
 sections are 5 km either way.
 
-### Changing the fields and the plan
-
-On the watch: in the activity's settings, Garmin puts a data field's
-settings under **Connect IQ**. There, Pacer lists the four slots, the
-target pace, the negative split and the race:
-
-- each **slot** opens the list of fields;
-- the **target** opens its minutes, then its seconds, or Off;
-- the **negative split** opens Even or 1 to 10 seconds faster each 5K, each
-  with the 5K paces it makes of the target;
-- the **race** opens 5K, 10K, half marathon (to begin with) and marathon.
-
-From the phone, the Connect IQ app has the same settings (the target and
-the split as numbers of seconds, 274 for 4:34), but only for an app
-installed from the store, not for a `.prg` copied onto the watch.
-
 ## Building it yourself
 
-The scripts are for macOS.
+You only need this to change the code. The scripts are for macOS.
 
 ### Set up Garmin's SDK (once)
 
@@ -160,7 +238,7 @@ with. It's kept out of git. Keep a copy if you mean to put a build of your
 own in the Connect IQ store, which only takes updates signed with the key
 an app was first uploaded with.
 
-Then copy `bin/Pacer-fr165.prg` to the watch as above.
+Then copy `bin/Pacer-fr165.prg` to the watch as in [Install it](#install-it).
 
 ## Working on it
 
@@ -202,6 +280,25 @@ at the top or bottom of its digits, whichever is farther out; its width is
 measured at one size and scaled, to find the biggest size that fits. A
 font size on the watch is the font's whole height, so Roboto's digits stand
 0.62 of it, measured on the simulator, rather than the 0.711 of its em.
+
+## For agents
+
+If you're an AI agent setting this up for someone, the short version:
+
+- **What it is:** a Connect IQ data field in Monkey C, for the devices `fr165`
+  and `fr165m` only.
+- **To install without building:** download `Pacer-fr165.prg` or
+  `Pacer-fr165m.prg` from
+  `https://github.com/tomkp/garmin-pacer/releases/latest/download/` and copy it
+  to `GARMIN/APPS` on the watch, which mounts over MTP (not as a disk on
+  macOS).
+- **To build:** macOS, with Garmin's SDK Manager, an SDK and both devices
+  downloaded, and Java. `scripts/build.sh [fr165|fr165m]` writes
+  `bin/Pacer-<device>.prg`; `scripts/test.sh` runs the unit tests on the
+  simulator; `scripts/sim.sh demo` runs it there with made-up data.
+- **Don't** commit `developer_key.der`, which `scripts/key.sh` makes on the
+  first build.
+- **Settings:** properties `Top`, `Left`, `Right`, `Bottom` (field per slot), `TargetPace` (seconds a km or mile, 0 for off), `NegativeSplit` (0 to 10 seconds faster each 5K) and `Race` (5000, 10000, 21098 or 42195 metres), in `resources/settings/`. On a sideloaded build they can only be changed from the watch's menu.
 
 ## Licence
 
