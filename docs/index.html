@@ -73,24 +73,29 @@ footer{color:var(--grey);font-size:.9rem}
 <div class="rule"></div>
 <section id="install">
 <h2>Install it</h2>
-<p class="muted">It goes onto the watch over USB, from a computer.</p>
+<p class="muted">Pacer is in Garmin's Connect IQ store. Install it from your phone, and it goes onto the watch the next time the watch syncs.</p>
 <div class="buttons">
-<a class="button" href="https://github.com/tomkp/garmin-pacer/releases/latest/download/Pacer-fr165.prg">Download for Forerunner 165</a>
-<a class="button" href="https://github.com/tomkp/garmin-pacer/releases/latest/download/Pacer-fr165m.prg">Download for 165 Music</a>
+<a class="button" href="https://apps.garmin.com/apps/f8f82acb-a014-4e24-a1ed-cdaf201396f5">Get it from the Connect IQ store</a>
+</div>
+<p class="muted">Then add it to a data screen: on the watch, open the settings of an activity like <b>Run</b> and go to <b>Data Screens</b>. Add a screen, set its layout to <b>one field</b>, and for that field pick <b>Connect IQ</b> → <b>Pacer</b>.</p>
+<h3>Without the store, over USB</h3>
+<p class="muted">The same app can go onto the watch from a computer. Installed this way, its settings are only on the watch.</p>
+<div class="buttons">
+<a class="button ghost" href="https://github.com/tomkp/garmin-pacer/releases/latest/download/Pacer-fr165.prg">Download for Forerunner 165</a>
+<a class="button ghost" href="https://github.com/tomkp/garmin-pacer/releases/latest/download/Pacer-fr165m.prg">Download for 165 Music</a>
 </div>
 <p class="muted">The Music is the model that can store songs. The model's name is on the box, and on the watch under Settings → System → About.</p>
 <ol class="steps" style="margin-top:2rem">
 <li><strong>Download the file for your watch</strong>Use one of the two buttons above.</li>
 <li><strong>Plug the watch into the computer</strong>On Windows it shows up in File Explorer, like a USB stick. On a Mac it doesn't show up in Finder: install <a href="https://openmtp.ganeshrvel.com">OpenMTP</a> (free), open it, and the watch appears on the right-hand side.</li>
-<li><strong>Copy the file into <code>GARMIN/APPS</code></strong>Drag the <code>.prg</code> file into the watch's <code>GARMIN</code> → <code>APPS</code> folder. Then eject the watch and unplug it.</li>
-<li><strong>Add it to a data screen</strong>On the watch, open the settings of an activity like <b>Run</b> and go to <b>Data Screens</b>. Add a screen, set its layout to <b>one field</b>, and for that field pick <b>Connect IQ</b> → <b>Pacer</b>.</li>
+<li><strong>Copy the file into <code>GARMIN/APPS</code></strong>Drag the <code>.prg</code> file into the watch's <code>GARMIN</code> → <code>APPS</code> folder. Then eject the watch and unplug it, and add Pacer to a data screen as above.</li>
 </ol>
 <p class="muted">If it isn't in the list, the file is probably the one for the other model: delete it from <code>GARMIN/APPS</code> and copy the right one.</p>
 </section>
 <div class="rule"></div>
 <section id="race">
 <h2>Set it up for a race</h2>
-<p>They're on the watch, in the same activity settings as the data screens, under <b>Connect IQ</b> → <b>Pacer</b>: the <b>race</b>, a <b>target pace</b> and a <b>negative split</b>. With no target pace there's no plan, no ring and no colours.</p>
+<p>They're on the watch, in the same activity settings as the data screens, under <b>Connect IQ</b> → <b>Pacer</b>, and in the Connect IQ app on your phone: the <b>race</b>, a <b>target pace</b> and a <b>negative split</b>. With no target pace there's no plan, no ring and no colours.</p>
 <div class="cards">
 <div class="card">
 <p class="label">Example</p>
@@ -130,7 +135,7 @@ footer{color:var(--grey);font-size:.9rem}
 <div class="rule"></div>
 <footer>
 <p>Free and open source, under the MIT licence. <a href="https://github.com/tomkp/garmin-pacer">Source, details and build instructions on GitHub</a>.</p>
-<p>See also <a href="https://tomkp.github.io/garmin-dots/">Dot Face</a>, a dot-matrix watch face for the same watch.</p>
+<p>See also <a href="https://tomkp.github.io/garmin-dots/">Dot Face</a>, a dot-matrix watch face, and <a href="https://tomkp.github.io/garmin-dial/">Dial Face</a>, an analog one, for the same watch.</p>
 <p>Not affiliated with Garmin. Garmin and Forerunner are trademarks of Garmin Ltd.</p>
 </footer>
 </main>

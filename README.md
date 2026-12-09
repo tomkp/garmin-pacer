@@ -26,8 +26,32 @@ with dotted rules between them, as on
 
 ## Install it
 
-Pacer is awaiting approval for Garmin's Connect IQ store. Until then, it
-goes onto the watch over USB, from a computer.
+Pacer is in Garmin's Connect IQ store:
+**[Pacer on the Connect IQ store](https://apps.garmin.com/apps/f8f82acb-a014-4e24-a1ed-cdaf201396f5)**.
+
+**1. Install it from your phone**
+
+Open that link on your phone, or search for **Pacer** in Garmin's Connect
+IQ app, and install it. It goes onto the watch the next time the watch
+syncs with the phone.
+
+**2. Add it to a data screen**
+
+On the watch, open the settings of an activity like **Run** and go to
+**Data Screens**. Add a screen (or edit one), set its **layout** to **one
+field**, and for that field pick **Connect IQ** → **Pacer**.
+
+Pacer is made for a one-field layout, where it has the whole screen. In a
+smaller part of a data screen it shows only the top slot's field.
+
+Start a run and scroll to that screen, and it shows average pace, pace,
+distance and the timer. The plan, the ring and the colours need a target
+pace: see [Set it up for a race](#set-it-up-for-a-race).
+
+### Without the store, over USB
+
+The same app can go onto the watch from a computer. Installed this way,
+its settings are only on the watch, not in the phone app.
 
 **1. Download the file for your watch**
 
@@ -49,24 +73,12 @@ box, and on the watch under Settings → System → About.
 **3. Copy the file into the watch's `GARMIN/APPS` folder**
 
 Drag the `.prg` file you downloaded into `GARMIN` → `APPS`. Then eject the
-watch and unplug it.
-
-**4. Add it to a data screen**
-
-On the watch, open the settings of an activity like **Run** and go to
-**Data Screens**. Add a screen (or edit one), set its **layout** to **one
-field**, and for that field pick **Connect IQ** → **Pacer**.
-
-Pacer is made for a one-field layout, where it has the whole screen. In a
-smaller part of a data screen it shows only the top slot's field.
-
-Start a run and scroll to that screen, and it shows average pace, pace,
-distance and the timer. The plan, the ring and the colours need a target
-pace: see [Set it up for a race](#set-it-up-for-a-race).
+watch and unplug it, and add Pacer to a data screen as above.
 
 If it isn't in the list, the file is probably the one for the other
-model: delete it from `GARMIN/APPS` and copy the right one. To remove Pacer, delete `Pacer-fr165.prg` (or `-fr165m`) from `GARMIN/APPS`
-the same way you copied it.
+model: delete it from `GARMIN/APPS` and copy the right one. To remove
+Pacer, delete `Pacer-fr165.prg` (or `-fr165m`) from `GARMIN/APPS` the same
+way you copied it.
 
 ## Set it up for a race
 
@@ -142,8 +154,8 @@ time of day and the plan's target pace for this 5K. With a negative split,
 **Target pace for this 5K** in one of the slots shows the pace the plan
 wants for the section you're in.
 
-Once Pacer is in the Connect IQ store, the Connect IQ app on your phone
-has the same settings (the target and the split as numbers of seconds, 295
+Installed from the store, Pacer's settings are also in the Connect IQ app
+on your phone, with the target and the split as numbers of seconds (295
 for 4:55). They aren't there for a file copied onto the watch.
 
 ## What it shows
@@ -283,7 +295,10 @@ Notes for an AI agent setting this up for someone.
 
 - It's a Connect IQ data field in Monkey C, for the devices `fr165`
   and `fr165m` only.
-- To install without building, download `Pacer-fr165.prg` or
+- It's in the Connect IQ store at
+  `https://apps.garmin.com/apps/f8f82acb-a014-4e24-a1ed-cdaf201396f5`,
+  installed from Garmin's Connect IQ phone app.
+- To install without the store, download `Pacer-fr165.prg` or
   `Pacer-fr165m.prg` from
   `https://github.com/tomkp/garmin-pacer/releases/latest/download/` and copy it
   to `GARMIN/APPS` on the watch, which mounts over MTP (not as a disk on
